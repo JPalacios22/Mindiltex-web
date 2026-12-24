@@ -44,7 +44,8 @@ Una sola industria textil con tres marcas propias, que se compra por paca surtid
 
 - Nombre y logotipo MINDILTEX. Marcas: Latini, Abú Baby, Latini Sporty (en el catálogo figura como "Latini Sporty Chic"). Latini Sporty reemplazó a Lima por decisión del usuario.
 - Estilo parecido a https://cotopaxi.com.ec/ con otros colores (pedido por el usuario).
-- La publicidad actual usa negro, azul rey, cartón y tipografía Montserrat.
+- El sitio usa amarillo y negro, elegidos por el usuario el 2026-12-24.
+- La publicidad actual usa negro, azul rey, cartón y tipografía Montserrat; no coincide con el sitio.
 - Lema sin decidir: aparece "Industria de diseño textil" e "Industria de moda textil".
 
 ## Evidence on Hand

@@ -2,14 +2,15 @@
 name: Mindiltex
 description: Ropa al por mayor en pacas, tres marcas en una sola casa.
 colors:
-  azul-rey: "#012af9"
-  azul-hondo: "#001db3"
-  tinta: "#0b1026"
-  texto: "#454d6b"
-  linea: "#ccd4e8"
-  niebla: "#edf1fb"
-  carton: "#d6ae84"
-  carton-tinta: "#33210e"
+  amarillo: "#ffcc1a"
+  amarillo-tinta: "#2b2304"
+  tinta: "#17150f"
+  tinta-suave: "#454033"
+  sobre-tinta: "#d3cfc2"
+  texto: "#524d40"
+  linea: "#d9d6cc"
+  borde: "#87816f"
+  niebla: "#f4f3ef"
   abu: "#08759c"
   abu-claro: "#c9e9f5"
   abu-tinta: "#0b3c50"
@@ -18,11 +19,8 @@ colors:
   aviso-fondo: "#fde6df"
   hay-stock: "#0d5426"
   hay-stock-fondo: "#dff3e4"
-  borde-campo: "#7e89ad"
-  borde-hover: "#8f9cc4"
-  borde-pendiente: "#9aa5c4"
-  bloqueado: "#59617f"
-  bloqueado-fondo: "#d5dae9"
+  bloqueado: "#5f5a4c"
+  bloqueado-fondo: "#dedbd2"
   blanco: "#ffffff"
 typography:
   display:
@@ -96,16 +94,16 @@ spacing:
   margen: "clamp(20px, 4.5vw, 64px)"
 components:
   boton:
-    backgroundColor: "{colors.azul-rey}"
+    backgroundColor: "{colors.tinta}"
     textColor: "{colors.blanco}"
     rounded: "{rounded.base}"
     padding: "12px 28px"
     height: "54px"
   boton-hover:
-    backgroundColor: "{colors.azul-hondo}"
+    backgroundColor: "{colors.tinta-suave}"
   resumen-paca:
-    backgroundColor: "{colors.carton}"
-    textColor: "{colors.carton-tinta}"
+    backgroundColor: "{colors.amarillo}"
+    textColor: "{colors.amarillo-tinta}"
     rounded: "{rounded.base}"
     padding: "30px"
   etiqueta-prenda:
@@ -121,39 +119,38 @@ components:
 
 **Creative North Star: "La fila de tallas"**
 
-Mindiltex vende tallas completas, y el sitio lo muestra: personas reales, con prendas reales, ordenadas por estatura sobre el azul de la marca. La prenda siempre se ve antes que el texto.
+Mindiltex vende tallas completas, y el sitio lo muestra: personas reales, con prendas reales, ordenadas por estatura sobre amarillo. La prenda siempre se ve antes que el texto.
 
-La estructura sigue la de cotopaxi.com.ec por pedido del cliente: cabecera blanca con enlaces simples, apertura a todo el ancho, enlaces subrayados con flecha, columnas separadas por líneas finas, una banda oscura con carrusel y una foto junto a un bloque de color. Los colores salen de la publicidad de Mindiltex.
+La estructura sigue la de cotopaxi.com.ec por pedido del cliente: cabecera blanca con enlaces simples, apertura a todo el ancho, enlaces subrayados con flecha, columnas separadas por líneas finas, una banda oscura con carrusel y una foto junto a un bloque de color. Los colores, amarillo y negro, los eligió el cliente entre seis paletas.
 
 **Key Characteristics:**
 - Bandas de color a todo el ancho, sin degradados.
 - Una sola tipografía, Montserrat, con contraste por peso.
-- Color cartón solo para hablar de pacas.
+- Amarillo en superficies grandes; negro para todo lo que se pulsa.
 - Esquinas casi rectas (4px).
 
 ## Colors
 
-Azul rey y tinta sobre blanco, con el cartón de la caja de envío como tercer color.
+Amarillo y negro sobre blanco. La caja de cartón de las fotos resalta sobre el amarillo.
 
 ### Primary
-- **Azul rey** (#012af9): apertura, botones, enlaces, selección y foco.
-- **Azul hondo** (#001db3): estado hover de botones y enlaces.
+- **Amarillo** (#ffcc1a): apertura, panel de Latini y todo lo relacionado con pacas. El texto secundario encima usa **Tinta de amarillo** (#2b2304).
 
 ### Secondary
-- **Cartón** (#d6ae84), con **Tinta de cartón** (#33210e) para el texto: resumen, precio y ganancia de la paca.
+- **Tinta** (#17150f): títulos, botones, enlaces, selección, foco, logotipo de Latini, banda oscura y pie.
+- **Tinta suave** (#454033): estado hover de botones y enlaces.
 
 ### Tertiary
 - **Abú** (#08759c): solo la marca Abú Baby. Su fondo claro es #c9e9f5 con texto #0b3c50.
 - **Sporty** (#33497b): solo la marca Latini Sporty, sobre niebla. Es el azul de su catálogo.
 
 ### Neutral
-- **Tinta** (#0b1026): títulos, banda oscura y pie.
-- **Texto** (#454d6b): párrafos.
-- **Línea** (#ccd4e8) y **Niebla** (#edf1fb): separadores, bordes y fondos suaves.
+- **Texto** (#524d40): párrafos. Sobre tinta es #d3cfc2.
+- **Línea** (#d9d6cc), **Borde** (#87816f) y **Niebla** (#f4f3ef): separadores, campos y fondos suaves.
 - **Aviso** (#a3260f): errores y falta de stock (fondo #fde6df). **Hay stock** (#0d5426 sobre #dff3e4) es el único verde.
 
 ### Named Rules
-**The Cartón Rule.** El color cartón aparece solo cuando se habla de una paca: contenido, inversión, ganancia o cómo se vende.
+**The Amarillo Rule.** El amarillo es siempre una superficie: la apertura, el panel de Latini y todo lo que habla de una paca. Nunca se usa para texto, enlaces ni bordes sobre blanco, porque no se lee.
 
 ## Typography
 
@@ -177,8 +174,8 @@ Contenedor de 1320px con margen lateral fluido (20 a 64px). Las secciones se sep
 
 Plano, con capas de color. Solo tienen sombra los objetos físicos: la caja y las portadas de los catálogos.
 
-- **Portada** (`0 14px 28px -12px #0b102666`): portadas de PDF.
-- **Caja** (`drop-shadow(0 34px 26px #3321224d)`): caja grande de Inicio.
+- **Portada** (`0 14px 28px -12px #17150f66`): portadas de PDF.
+- **Caja** (`drop-shadow(0 34px 26px #4d3a004d)`): caja grande de Inicio.
 
 ## Shapes
 
@@ -187,22 +184,22 @@ Esquinas de 4px en botones, fotos, campos y paneles. Bordes de 1px para separar 
 ## Components
 
 ### Botones
-Rectos y directos. 54px de alto, azul rey con texto blanco; azul hondo al pasar el cursor; gris (#d5dae9) cuando está bloqueado. Sobre azul rey el botón es tinta.
+Rectos y directos. 54px de alto, tinta con texto blanco; tinta suave al pasar el cursor; gris (#dedbd2) cuando está bloqueado.
 
 ### Enlaces
-Negrita con subrayado de 2px y flecha dibujada en SVG, que avanza 6px al pasar el cursor.
+Negrita con subrayado de 2px y flecha dibujada en SVG, que avanza 6px al pasar el cursor. En la cabecera, la página actual va en negrita y subrayada.
 
 ### Opciones de paca
-Radios nativos con borde de 2px. La opción elegida usa borde azul rey y fondo niebla. El foco es un contorno de 3px.
+Radios nativos con borde de 2px. La opción elegida usa borde tinta y fondo niebla. El foco es un contorno de 3px, amarillo sobre fondos oscuros.
 
 ### Prenda
 Foto 4:5, nombre, tipo y precio inicial, sin caja alrededor. Al pasar el cursor se subraya el nombre.
 
 ### Campos
-52px de alto, borde de 1px (#7e89ad). El error usa borde aviso de 2px y un mensaje debajo que dice qué escribir.
+52px de alto, borde de 1px (#87816f). El error usa borde aviso de 2px y un mensaje debajo que dice qué escribir.
 
 ### Resumen de la paca
-Panel cartón fijo a la derecha en escritorio. Muestra contenido, colores, inversión y ganancia. Un precio sin confirmar dice "Por confirmar con un asesor".
+Panel amarillo fijo a la derecha en escritorio. Muestra contenido, colores, inversión y ganancia. Un precio sin confirmar dice "Por confirmar con un asesor".
 
 ### Fila de tallas
 Cinco modelos recortados, del más bajo al más alto, con una etiqueta blanca de nombre y precio. Entran desde abajo, uno tras otro, una sola vez.
@@ -216,7 +213,7 @@ Cinco modelos recortados, del más bajo al más alto, con una etiqueta blanca de
 - **Do** respetar `prefers-reduced-motion`.
 
 ### Don't:
-- **Don't** usar el cartón (#d6ae84) fuera de las pacas.
+- **Don't** usar el amarillo (#ffcc1a) en texto, enlaces o bordes sobre blanco.
 - **Don't** agregar una segunda tipografía.
 - **Don't** usar degradados, vidrio esmerilado ni sombras en tarjetas.
 - **Don't** inventar precios, cifras, testimonios ni datos de contacto.

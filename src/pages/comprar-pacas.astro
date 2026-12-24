@@ -201,12 +201,11 @@ const campos = [
   label { position: relative; cursor: pointer; }
   label > input[type='radio'] { position: absolute; inset: 0; opacity: 0; cursor: inherit; }
   fieldset label > span { display: block; height: 100%; padding: 16px 18px; border: 2px solid var(--linea); border-radius: 4px; font-size: .9375rem; line-height: 1.45; transition: border-color .2s, background .2s; }
-  fieldset label:hover > span { border-color: #8f9cc4; }
-  fieldset label > input:checked + span { border-color: var(--azul); background: var(--niebla); }
-  fieldset label > input:focus-visible + span { outline: 3px solid var(--azul); outline-offset: 3px; }
+  fieldset label:hover > span { border-color: var(--borde); }
+  fieldset label > input:checked + span { border-color: var(--tinta); background: var(--niebla); }
+  fieldset label > input:focus-visible + span { outline: 3px solid var(--tinta); outline-offset: 3px; }
   label b { display: block; color: var(--tinta); font-size: 1.0625rem; }
   fieldset .marca > span { display: grid; place-items: center; align-content: center; gap: 8px; min-height: 104px; color: var(--tinta); }
-  .marca.latini > input:checked + span { color: var(--azul); }
   .marca.abu-baby > input:checked + span { color: var(--abu); }
   .marca.latini-sporty > input:checked + span { color: var(--sporty); }
   .logos { display: grid; place-items: center; height: 56px; max-width: 100%; }
@@ -220,10 +219,10 @@ const campos = [
   .quitar label > span { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 6px 16px 6px 10px; }
   .quitar label:first-child > span { padding-inline: 16px; }
 
-  .resumen { position: sticky; top: calc(var(--cabecera) + 24px); padding: 30px 30px 32px; border-radius: 4px; background: var(--carton); color: var(--carton-tinta); }
+  .resumen { position: sticky; top: calc(var(--cabecera) + 24px); padding: 30px 30px 32px; border-radius: 4px; background: var(--amarillo); color: var(--amarillo-tinta); }
   .resumen h2 { font-size: 1.625rem; }
   .resumen dl { margin: 18px 0 16px; }
-  .resumen dl div { display: grid; grid-template-columns: 1fr 1.35fr; gap: 14px; padding-block: 12px; border-top: 1px solid #33210e59; font-size: .9375rem; }
+  .resumen dl div { display: grid; grid-template-columns: 1fr 1.35fr; gap: 14px; padding-block: 12px; border-top: 1px solid #2b230459; font-size: .9375rem; }
   .resumen dd { margin: 0; text-align: right; font-weight: 700; color: var(--tinta); }
   .resumen .ganancia dd { font-size: 1.375rem; line-height: 1.1; font-weight: 800; }
   .resumen p { font-size: .875rem; margin-bottom: 18px; }
@@ -234,7 +233,7 @@ const campos = [
   .campos { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 28px; }
   .ancha { grid-column: 1 / -1; }
   .campos label { display: block; margin-bottom: 8px; font-weight: 600; color: var(--tinta); }
-  .campos input { width: 100%; min-height: 52px; padding: 10px 14px; border: 1px solid #7e89ad; border-radius: 4px; background: #fff; color: var(--tinta); }
+  .campos input { width: 100%; min-height: 52px; padding: 10px 14px; border: 1px solid var(--borde); border-radius: 4px; background: #fff; color: var(--tinta); }
   .campos input[aria-invalid='true'] { border: 2px solid var(--aviso); }
   .error { margin-top: 6px; font-size: .875rem; color: var(--aviso); }
   .error:empty { display: none; }

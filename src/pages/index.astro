@@ -16,7 +16,7 @@ const temporada = ['ruby', 'connor', 'aldair', 'selene', 'giulia', 'emerson', 'f
 const emprendedor = cotizar(LINEAS[0], 5);
 ---
 <Base titulo="Mindiltex, ropa al por mayor en pacas">
-  <section class="hero sobre-azul">
+  <section class="hero sobre-amarillo">
     <div class="ancho hero-texto">
       <h1>Ropa al por mayor para toda la familia</h1>
       <p>Latini, Abú Baby y Latini Sporty en pacas surtidas, listas para revender.</p>
@@ -146,13 +146,11 @@ const emprendedor = cotizar(LINEAS[0], 5);
   legend { font-weight: 600; margin-bottom: 10px; padding: 0; }
   .elegir label { position: relative; cursor: pointer; }
   .elegir input { position: absolute; opacity: 0; inset: 0; }
-  .elegir label span { display: grid; padding: 10px 14px 11px; border: 2px solid #ffffff8c; border-radius: 4px; font-size: .875rem; line-height: 1.35; transition: background .2s, color .2s; }
+  .elegir label span { display: grid; padding: 10px 14px 11px; border: 2px solid #17150f99; border-radius: 4px; font-size: .875rem; line-height: 1.35; transition: background .2s, color .2s; }
   .elegir b { font-size: 1.5rem; line-height: 1.1; }
-  .elegir label:hover span { border-color: #fff; }
-  .elegir input:checked + span { background: #fff; border-color: #fff; color: var(--azul); }
-  .elegir input:focus-visible + span { outline: 3px solid #fff; outline-offset: 3px; }
-  .elegir .boton { background: var(--tinta); }
-  .elegir .boton:hover { background: #000; }
+  .elegir label:hover span { border-color: var(--tinta); }
+  .elegir input:checked + span { background: #fff; border-color: var(--tinta); }
+  .elegir input:focus-visible + span { outline: 3px solid var(--tinta); outline-offset: 3px; }
 
   .fila { position: absolute; right: 0; bottom: 0; display: flex; align-items: flex-end; justify-content: flex-end; width: min(100%, var(--alto) * 1.74); }
   .fila li { position: relative; flex: none; margin-left: -2.2%; }
@@ -166,7 +164,7 @@ const emprendedor = cotizar(LINEAS[0], 5);
   .fila a:hover :global(img) { transform: scale(1.03); }
   .etiqueta { position: absolute; left: 50%; bottom: 22px; translate: -50% 0; padding: 7px 12px 8px; background: #fff; border-radius: 3px; font-size: .8125rem; line-height: 1.35; white-space: nowrap; }
   .etiqueta strong { display: block; font-size: .9375rem; }
-  .fila a:hover strong { text-decoration: underline 2px var(--azul); text-underline-offset: 4px; }
+  .fila a:hover strong { text-decoration: underline 2px; text-underline-offset: 4px; }
   @media (prefers-reduced-motion: no-preference) {
     .fila li { animation: entrar 1s cubic-bezier(.16, 1, .3, 1) backwards; }
     .fila li:nth-child(2) { animation-delay: .1s; }
@@ -181,17 +179,16 @@ const emprendedor = cotizar(LINEAS[0], 5);
   .marcas > a + a { border-left: 1px solid var(--linea); }
   .logotipo { display: grid; place-items: center; height: 92px; color: var(--tinta); transition: color .2s; }
   .marcas .abu-baby .logotipo { color: var(--abu); }
-  .marcas .latini .logotipo { color: var(--azul); }
   .marcas .latini-sporty .logotipo { color: var(--sporty); }
 
-  .paca { background: var(--carton); color: var(--carton-tinta); }
+  .paca { background: var(--amarillo); color: var(--amarillo-tinta); }
   .paca .ancho { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(32px, 6vw, 96px); align-items: center; padding-block: clamp(56px, 7vw, 96px); }
   .paca p { margin-top: 18px; max-width: 52ch; }
-  .foto-caja { filter: drop-shadow(0 34px 26px #3321224d); }
+  .foto-caja { filter: drop-shadow(0 34px 26px #4d3a004d); }
   .paca table { margin-top: 26px; font-size: 1.0625rem; }
   .paca th { text-align: left; font-weight: 500; }
   .paca td { text-align: right; font-weight: 700; }
-  .paca :is(th, td) { padding-block: 12px; border-bottom: 1px solid #33210e59; }
+  .paca :is(th, td) { padding-block: 12px; border-bottom: 1px solid #2b230459; }
   .paca .total :is(th, td) { border-bottom: 0; font-size: 1.5rem; font-weight: 800; color: var(--tinta); }
   .paca .envio { margin: 4px 0 24px; }
 
@@ -214,7 +211,7 @@ const emprendedor = cotizar(LINEAS[0], 5);
   .pasos { padding-block: var(--aire); }
   .pasos ol { counter-reset: paso; display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 44px; border-top: 2px solid var(--tinta); }
   .pasos li { counter-increment: paso; padding: 22px 28px 0 0; }
-  .pasos h3::before { content: counter(paso) '. '; color: var(--azul); }
+  .pasos h3::before { content: counter(paso) '. '; }
   .pasos li p { margin-top: 8px; font-size: 1rem; }
 
   .bebe { display: grid; grid-template-columns: repeat(12, 1fr); align-items: end; padding-bottom: var(--aire); }
