@@ -23,7 +23,7 @@ const pendientes = ['Historia de la empresa', 'Dirección y ciudad', 'WhatsApp y
     <ul>
       {Object.entries(MARCAS).map(([id, m]) => (
         <li>
-          <span class={id}><Logo marca={id} alto={{ latini: 40, 'abu-baby': 72, lima: 72 }[id]} /></span>
+          <span class={id}><Logo marca={id} alto={{ latini: 40, 'abu-baby': 72, 'latini-sporty': 52 }[id]} /></span>
           <p>{m.texto}</p>
           <a class="enlace" href={`/catalogo/${id}/`}>Ver {m.nombre} <Flecha /></a>
         </li>
@@ -65,6 +65,7 @@ const pendientes = ['Historia de la empresa', 'Dirección y ciudad', 'WhatsApp y
   .marcas li > span { align-self: end; color: var(--tinta); }
   .marcas li > .latini { color: var(--azul); }
   .marcas li > .abu-baby { color: var(--abu); }
+  .marcas li > .latini-sporty { color: var(--sporty); }
 
   .reglas { background: var(--carton); color: var(--carton-tinta); padding-block: var(--aire); }
   .reglas dl { margin-top: 36px; }

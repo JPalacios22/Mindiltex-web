@@ -13,6 +13,7 @@ colors:
   abu: "#08759c"
   abu-claro: "#c9e9f5"
   abu-tinta: "#0b3c50"
+  sporty: "#33497b"
   aviso: "#a3260f"
   aviso-fondo: "#fde6df"
   hay-stock: "#0d5426"
@@ -20,7 +21,6 @@ colors:
   borde-campo: "#7e89ad"
   borde-hover: "#8f9cc4"
   borde-pendiente: "#9aa5c4"
-  apagado: "#6a7292"
   bloqueado: "#59617f"
   bloqueado-fondo: "#d5dae9"
   blanco: "#ffffff"
@@ -144,6 +144,7 @@ Azul rey y tinta sobre blanco, con el cartón de la caja de envío como tercer c
 
 ### Tertiary
 - **Abú** (#08759c): solo la marca Abú Baby. Su fondo claro es #c9e9f5 con texto #0b3c50.
+- **Sporty** (#33497b): solo la marca Latini Sporty, sobre niebla. Es el azul de su catálogo.
 
 ### Neutral
 - **Tinta** (#0b1026): títulos, banda oscura y pie.

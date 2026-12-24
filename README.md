@@ -1,6 +1,6 @@
 # Mindiltex web
 
-Maqueta del sitio mayorista de Mindiltex, hecha en [Astro](https://astro.build). Muestra los productos de Latini, Abú Baby y Lima y permite armar pacas de 5, 10 y 20 docenas.
+Maqueta del sitio mayorista de Mindiltex, hecha en [Astro](https://astro.build). Muestra los productos de Latini, Abú Baby y Latini Sporty y permite armar pacas de 5, 10 y 20 docenas.
 
 ## Usar
 
@@ -31,6 +31,6 @@ Todas salen de los catálogos PDF y la publicidad de Mindiltex; ninguna se gener
 ## Pendiente
 
 - El stock es de ejemplo y el pedido no se envía a nadie: falta el backend.
-- Precio de las pacas de 10 y 20 docenas, y de 5 docenas en Sporty Chic y Abú Baby.
-- Catálogo y fotos de Lima.
+- Precio de las pacas de 10 y 20 docenas, y de 5 docenas en Latini Sporty y Abú Baby.
+- Logotipo original de Latini Sporty: el actual se rearmó según la portada del catálogo.
 - Historia, dirección, WhatsApp, correo y horario en "Sobre nosotros".

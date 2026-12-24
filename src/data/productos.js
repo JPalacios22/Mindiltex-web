@@ -4,23 +4,23 @@ export const MARCAS = {
   latini: {
     nombre: 'Latini',
     resumen: 'Niña, niño, junior, dama y caballero',
-    texto: 'Camisetas, busos, polos y conjuntos para toda la familia, de la talla 2 a la EEG.',
+    texto: 'Camisetas, busos y polos para toda la familia, de la talla 2 a la EEG.',
   },
   'abu-baby': {
     nombre: 'Abú Baby',
     resumen: 'De 12 a 36 meses',
     texto: 'Conjuntos y chompas para bebés y niños pequeños, de 12 a 36 meses.',
   },
-  lima: {
-    nombre: 'Lima',
-    resumen: 'Catálogo en preparación',
-    texto: 'Todavía no hay productos publicados de esta marca.',
+  'latini-sporty': {
+    nombre: 'Latini Sporty',
+    resumen: 'Niña y niño, tallas de la 4 a la 12',
+    texto: 'Conjuntos coordinados para niña y niño, de la talla 4 a la 12.',
   },
 };
 
 export const CATALOGOS = [
   { id: 'latini-navidad', marca: 'latini', nombre: 'Latini Navidad 2026', archivo: '/catalogos/latini-navidad-2026.pdf', paginas: 78, peso: '24 MB', guia: 73 },
-  { id: 'latini-sporty-chic', marca: 'latini', nombre: 'Latini Sporty Chic 2026', archivo: '/catalogos/latini-sporty-chic-2026.pdf', paginas: 18, peso: '5 MB', guia: 14 },
+  { id: 'latini-sporty-chic', marca: 'latini-sporty', nombre: 'Latini Sporty Chic 2026', archivo: '/catalogos/latini-sporty-chic-2026.pdf', paginas: 18, peso: '5 MB', guia: 14 },
   { id: 'abu-baby', marca: 'abu-baby', nombre: 'Abú Baby N.º 3 2026', archivo: '/catalogos/abu-baby-n3-2026.pdf', paginas: 15, peso: '7 MB', guia: 12 },
 ];
 
@@ -129,7 +129,7 @@ const abuBaby = [
 
 export const PRODUCTOS = [
   ...navidad.map(fila('latini', 'latini-navidad')),
-  ...sportyChic.map(fila('latini', 'latini-sporty-chic')),
+  ...sportyChic.map(fila('latini-sporty', 'latini-sporty-chic')),
   ...abuBaby.map(fila('abu-baby', 'abu-baby')),
 ];
 

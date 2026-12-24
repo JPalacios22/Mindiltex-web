@@ -14,7 +14,7 @@ export const LINEAS = [
   },
   {
     id: 'sporty-chic',
-    marca: 'latini',
+    marca: 'latini-sporty',
     nombre: 'Conjuntos Sporty Chic',
     detalle: 'Niña y niño, tallas de la 4 a la 12.',
     precios: {},

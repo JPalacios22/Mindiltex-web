@@ -38,11 +38,11 @@ Una sola industria textil con tres marcas propias, que se compra por paca surtid
 - Los colores se envían surtidos; el cliente solo puede quitar uno.
 - El precio por prenda cambia según la talla.
 - El stock está asegurado para pedidos de los 10 primeros días de campaña.
-- Sin decidir: precio de las pacas de 10 y 20 docenas, precio de 5 docenas en otras líneas, pago en línea, duración de la reserva de stock, datos de contacto, catálogo de Lima.
+- Sin decidir: precio de las pacas de 10 y 20 docenas, precio de 5 docenas en otras líneas, pago en línea, duración de la reserva de stock, datos de contacto.
 
 ## Brand Commitments
 
-- Nombre y logotipo MINDILTEX. Marcas: Latini, Abú Baby, Lima.
+- Nombre y logotipo MINDILTEX. Marcas: Latini, Abú Baby, Latini Sporty (en el catálogo figura como "Latini Sporty Chic"). Latini Sporty reemplazó a Lima por decisión del usuario.
 - Estilo parecido a https://cotopaxi.com.ec/ con otros colores (pedido por el usuario).
 - La publicidad actual usa negro, azul rey, cartón y tipografía Montserrat.
 - Lema sin decidir: aparece "Industria de diseño textil" e "Industria de moda textil".
@@ -51,7 +51,7 @@ Una sola industria textil con tres marcas propias, que se compra por paca surtid
 
 - Catálogos PDF: Latini Sporty Chic 2026, Latini Navidad 2026, Abú Baby N.º 3 2026 (`public/catalogos/`).
 - Pieza publicitaria de la Paca Emprendedor.
-- No hay: catálogo ni fotos de Lima, historia de la empresa, teléfono, dirección, testimonios ni cifras. No inventarlos.
+- No hay: logotipo suelto de Latini Sporty (el del sitio se rearmó según la portada), historia de la empresa, teléfono, dirección, testimonios ni cifras. No inventarlos.
 
 ## Product Principles
 

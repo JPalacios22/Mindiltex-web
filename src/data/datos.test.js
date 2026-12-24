@@ -29,14 +29,20 @@ test('rechaza tamaños de paca que no existen', () => {
   assert.throws(() => cotizar(linea('camisetas'), 7), RangeError);
 });
 
+test('cada marca tiene productos, catálogo PDF y al menos una línea de pacas', () => {
+  for (const id of Object.keys(MARCAS)) {
+    for (const lista of [PRODUCTOS, CATALOGOS, LINEAS]) assert.ok(lista.some((x) => x.marca === id), id);
+  }
+});
+
 test('cada producto tiene foto, precios, colores conocidos y una página válida del PDF', () => {
   assert.equal(new Set(PRODUCTOS.map((p) => p.slug)).size, PRODUCTOS.length);
   for (const p of PRODUCTOS) {
     assert.ok(existsSync(`src/assets/productos/${p.slug}.webp`), `falta la foto de ${p.nombre}`);
-    assert.ok(MARCAS[p.marca]);
     assert.ok(p.precios.every(([t, v]) => t && v > 0), `precio incompleto en ${p.nombre}`);
     for (const c of p.colores.flatMap((c) => c.split(' + '))) assert.ok(TONOS[c], `${p.nombre}: falta el tono ${c}`);
     const cat = CATALOGOS.find((c) => c.id === p.catalogo);
+    assert.equal(cat.marca, p.marca, `${p.nombre}: catálogo de otra marca`);
     assert.ok(p.pagina > 1 && p.pagina < cat.guia, `${p.nombre}: página ${p.pagina}`);
     assert.ok(existsSync(`public${cat.archivo}`));
   }

@@ -289,21 +289,6 @@
           "#f0f1f5"
         ]
       },
-      "apagado": {
-        "role": "neutral",
-        "displayName": "Apagado",
-        "canonical": "#6a7292",
-        "tonalRamp": [
-          "#22242b",
-          "#3a3e50",
-          "#525870",
-          "#6b7394",
-          "#8c92ab",
-          "#acb1c3",
-          "#d0d2dd",
-          "#f1f1f4"
-        ]
-      },
       "bloqueado": {
         "role": "neutral",
         "displayName": "Bloqueado",
@@ -332,6 +317,21 @@
           "#a1acce",
           "#c9d0e3",
           "#eff1f5"
+        ]
+      },
+      "sporty": {
+        "role": "tertiary",
+        "displayName": "Sporty",
+        "canonical": "#33497b",
+        "tonalRamp": [
+          "#1a2232",
+          "#283a61",
+          "#395189",
+          "#4b6bb4",
+          "#728cc5",
+          "#9aacd5",
+          "#c5d0e7",
+          "#eef1f6"
         ]
       }
     },
@@ -496,6 +496,6 @@
   "designMdFingerprint": {
     "algorithm": "sha256",
     "normalization": "lf-v1",
-    "digest": "373b38c8f49589c12fe872c7ab9183761d48e554a1d1630a84662c8efc3f6507"
+    "digest": "d6f88e7e10549b43a9b01a53fbef695680793f79fc0bd53021ca5671751d6a40"
   }
 }

@@ -25,8 +25,8 @@ const campos = [
           <legend>1. Marca</legend>
           {Object.entries(MARCAS).map(([id, m]) => (
             <label class={`marca ${id}`}>
-              <input type="radio" name="marca" value={id} disabled={id === 'lima'} />
-              <span><Logo marca={id} alto={{ latini: 28, 'abu-baby': 54, lima: 54 }[id]} />{id === 'lima' && <small>Próximamente</small>}</span>
+              <input type="radio" name="marca" value={id} />
+              <span><span class="logos" aria-hidden="true"><Logo marca={id} alto={{ latini: 28, 'abu-baby': 54, 'latini-sporty': 40 }[id]} /></span><small>{m.nombre}</small></span>
             </label>
           ))}
         </fieldset>
@@ -112,7 +112,7 @@ const campos = [
   const confirmar = document.querySelector('[data-confirmar]');
   const monto = (n) => (n === null ? 'Por confirmar con un asesor' : `$${n}`);
   const marcar = (nombre, valor) => {
-    const input = form.querySelector(`input[name="${nombre}"][value="${CSS.escape(valor)}"]:not(:disabled)`);
+    const input = form.querySelector(`input[name="${nombre}"][value="${CSS.escape(valor)}"]`);
     if (input) input.checked = true;
     return Boolean(input);
   };
@@ -204,11 +204,13 @@ const campos = [
   fieldset label:hover > span { border-color: #8f9cc4; }
   fieldset label > input:checked + span { border-color: var(--azul); background: var(--niebla); }
   fieldset label > input:focus-visible + span { outline: 3px solid var(--azul); outline-offset: 3px; }
-  fieldset label > input:disabled + span { border-style: dashed; color: #6a7292; cursor: not-allowed; }
   label b { display: block; color: var(--tinta); font-size: 1.0625rem; }
   fieldset .marca > span { display: grid; place-items: center; align-content: center; gap: 8px; min-height: 104px; color: var(--tinta); }
   .marca.latini > input:checked + span { color: var(--azul); }
   .marca.abu-baby > input:checked + span { color: var(--abu); }
+  .marca.latini-sporty > input:checked + span { color: var(--sporty); }
+  .logos { display: grid; place-items: center; height: 56px; max-width: 100%; }
+  .marca small { color: var(--texto); font-size: .875rem; }
   .tamano { text-align: center; }
   .tamano :global(.cajas) { max-width: 150px; margin: 0 auto 14px; }
   .stock { grid-column: 1 / -1; padding: 13px 18px; border-radius: 4px; font-weight: 600; background: #dff3e4; color: #0d5426; }
@@ -250,6 +252,7 @@ const campos = [
     .lineas, .campos { grid-template-columns: 1fr; }
     fieldset .tamano { padding: 12px 6px; }
     fieldset .marca > span { padding: 10px 6px; min-height: 84px; }
-    .marca.latini :global(.logo) { height: 20px !important; }
+    .marca:not(.abu-baby) :global(.logo) { width: 92px; height: auto !important; }
+    .marca small { font-size: .8125rem; }
   }
 </style>

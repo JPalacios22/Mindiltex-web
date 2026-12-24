@@ -7,9 +7,9 @@ import Logo from '../../components/Logo.astro';
 import { MARCAS, PRODUCTOS } from '../../data/productos.js';
 import { recorte } from '../../data/fotos.js';
 
-const modelos = { latini: ['larisa', 'selene', 'nicolai'], 'abu-baby': ['kailani', 'dylan'], lima: [] };
+const modelos = { latini: ['larisa', 'selene', 'nicolai'], 'abu-baby': ['kailani', 'dylan'], 'latini-sporty': ['damaris', 'fabio'] };
 ---
-<Base titulo="Catálogo | Mindiltex" descripcion="Productos de Latini, Abú Baby y Lima con precio por talla.">
+<Base titulo="Catálogo | Mindiltex" descripcion="Productos de Latini, Abú Baby y Latini Sporty con precio por talla.">
   <div class="ancho">
     <h1>Catálogo</h1>
     <p class="intro">Elige una marca para ver sus prendas con tela, colores y precio por talla.</p>
@@ -19,15 +19,13 @@ const modelos = { latini: ['larisa', 'selene', 'nicolai'], 'abu-baby': ['kailani
         return (
           <a href={`/catalogo/${id}/`} class={id}>
             <span class="texto">
-              <Logo marca={id} alto={{ latini: 64, 'abu-baby': 104, lima: 96 }[id]} />
+              <Logo marca={id} alto={{ latini: 64, 'abu-baby': 104, 'latini-sporty': 64 }[id]} />
               <span>{m.resumen}</span>
-              <span class="enlace">{total ? `Ver ${total} prendas` : 'Ver marca'} <Flecha /></span>
+              <span class="enlace">Ver {total} prendas <Flecha /></span>
             </span>
-            {modelos[id].length > 0 && (
-              <span class="modelos">
-                {modelos[id].map((s) => <Image src={recorte(s)} alt="" widths={[260, 520]} sizes="280px" loading="eager" />)}
-              </span>
-            )}
+            <span class="modelos">
+              {modelos[id].map((s) => <Image src={recorte(s)} alt="" widths={[260, 520]} sizes="280px" loading="eager" />)}
+            </span>
           </a>
         );
       })}
@@ -44,9 +42,10 @@ const modelos = { latini: ['larisa', 'selene', 'nicolai'], 'abu-baby': ['kailani
   .texto { position: relative; z-index: 1; display: grid; gap: 14px; justify-items: start; align-content: start; }
   .latini { grid-row: 1 / 3; background: var(--azul); color: #fff; }
   .abu-baby { background: #c9e9f5; color: #0b3c50; }
-  .lima { background: var(--niebla); color: var(--tinta); }
+  .latini-sporty { background: var(--niebla); color: var(--sporty); }
   .latini .enlace { color: #fff; }
   .abu-baby .enlace { color: #0b3c50; }
+  .latini-sporty .enlace { color: var(--sporty); }
   .modelos { position: absolute; inset: auto 0 0 auto; display: flex; align-items: flex-end; justify-content: flex-end; width: 92%; }
   .modelos :global(img) { height: auto; transition: transform .5s cubic-bezier(.16, 1, .3, 1); transform-origin: 50% 100%; }
   a:hover .modelos :global(img) { transform: scale(1.025); }
@@ -56,10 +55,13 @@ const modelos = { latini: ['larisa', 'selene', 'nicolai'], 'abu-baby': ['kailani
   .abu-baby .modelos { width: 54%; }
   .abu-baby :global(img) { width: 52%; }
   .abu-baby :global(img:nth-child(2)) { margin-left: -4%; }
+  .latini-sporty .modelos { width: 44%; }
+  .latini-sporty .texto > span:nth-child(2) { max-width: 11.5em; }
+  .latini-sporty :global(img) { width: 46%; }
   @media (max-width: 800px) {
     .marcas { grid-template-columns: 1fr; grid-template-rows: none; min-height: 0; }
     .latini { grid-row: auto; min-height: 460px; }
-    .abu-baby { min-height: 260px; }
+    .abu-baby, .latini-sporty { min-height: 260px; }
     .abu-baby .modelos { width: 48%; }
   }
 </style>

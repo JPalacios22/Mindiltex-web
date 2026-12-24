@@ -13,7 +13,7 @@ export const getStaticPaths = () => PRODUCTOS.map((p) => ({ params: { marca: p.m
 const { p } = Astro.props;
 const marca = MARCAS[p.marca];
 const pdf = CATALOGOS.find((c) => c.id === p.catalogo);
-const linea = p.catalogo === 'latini-sporty-chic' ? 'sporty-chic' : LINEAS.find((l) => l.marca === p.marca).id;
+const linea = LINEAS.find((l) => l.marca === p.marca).id;
 const talla = (t) => (p.marca === 'abu-baby' ? `${t.replace('-', ' y ')} meses` : t.replaceAll('-', ', '));
 const parecidas = PRODUCTOS.filter((x) => x !== p && x.marca === p.marca && x.segmento === p.segmento).slice(0, 4);
 const ficha = [['Tela', p.tela], ['Silueta', p.silueta], ['Código', p.codigo]].filter(([, v]) => v);
