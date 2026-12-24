@@ -1,0 +1,65 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Catalogos from '../../components/Catalogos.astro';
+import Flecha from '../../components/Flecha.astro';
+import Logo from '../../components/Logo.astro';
+import { MARCAS, PRODUCTOS } from '../../data/productos.js';
+import { recorte } from '../../data/fotos.js';
+
+const modelos = { latini: ['larisa', 'selene', 'nicolai'], 'abu-baby': ['kailani', 'dylan'], lima: [] };
+---
+<Base titulo="Catálogo | Mindiltex" descripcion="Productos de Latini, Abú Baby y Lima con precio por talla.">
+  <div class="ancho">
+    <h1>Catálogo</h1>
+    <p class="intro">Elige una marca para ver sus prendas con tela, colores y precio por talla.</p>
+    <div class="marcas">
+      {Object.entries(MARCAS).map(([id, m]) => {
+        const total = PRODUCTOS.filter((p) => p.marca === id).length;
+        return (
+          <a href={`/catalogo/${id}/`} class={id}>
+            <span class="texto">
+              <Logo marca={id} alto={{ latini: 64, 'abu-baby': 104, lima: 96 }[id]} />
+              <span>{m.resumen}</span>
+              <span class="enlace">{total ? `Ver ${total} prendas` : 'Ver marca'} <Flecha /></span>
+            </span>
+            {modelos[id].length > 0 && (
+              <span class="modelos">
+                {modelos[id].map((s) => <Image src={recorte(s)} alt="" widths={[260, 520]} sizes="280px" loading="eager" />)}
+              </span>
+            )}
+          </a>
+        );
+      })}
+    </div>
+  </div>
+  <Catalogos />
+</Base>
+
+<style>
+  h1 { padding-top: clamp(40px, 5vw, 72px); }
+  .intro { margin: 14px 0 36px; font-size: 1.125rem; }
+  .marcas { display: grid; grid-template-columns: 1.55fr 1fr; grid-template-rows: 1fr 1fr; gap: 18px; min-height: 620px; margin-bottom: var(--aire); }
+  .marcas > a { position: relative; display: flex; overflow: hidden; border-radius: 4px; padding: clamp(24px, 3vw, 44px); text-decoration: none; }
+  .texto { position: relative; z-index: 1; display: grid; gap: 14px; justify-items: start; align-content: start; }
+  .latini { grid-row: 1 / 3; background: var(--azul); color: #fff; }
+  .abu-baby { background: #c9e9f5; color: #0b3c50; }
+  .lima { background: var(--niebla); color: var(--tinta); }
+  .latini .enlace { color: #fff; }
+  .abu-baby .enlace { color: #0b3c50; }
+  .modelos { position: absolute; inset: auto 0 0 auto; display: flex; align-items: flex-end; justify-content: flex-end; width: 92%; }
+  .modelos :global(img) { height: auto; transition: transform .5s cubic-bezier(.16, 1, .3, 1); transform-origin: 50% 100%; }
+  a:hover .modelos :global(img) { transform: scale(1.025); }
+  .latini :global(img:nth-child(1)) { width: 30%; z-index: 3; }
+  .latini :global(img:nth-child(2)) { width: 36%; z-index: 2; margin-left: -5%; }
+  .latini :global(img:nth-child(3)) { width: 45%; margin-left: -6%; }
+  .abu-baby .modelos { width: 54%; }
+  .abu-baby :global(img) { width: 52%; }
+  .abu-baby :global(img:nth-child(2)) { margin-left: -4%; }
+  @media (max-width: 800px) {
+    .marcas { grid-template-columns: 1fr; grid-template-rows: none; min-height: 0; }
+    .latini { grid-row: auto; min-height: 460px; }
+    .abu-baby { min-height: 260px; }
+    .abu-baby .modelos { width: 48%; }
+  }
+</style>

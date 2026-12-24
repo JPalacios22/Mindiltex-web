@@ -1,0 +1,32 @@
+---
+import mindiltex from '../assets/logos/mindiltex.png';
+import latini from '../assets/logos/latini.png';
+import abuBaby from '../assets/logos/abu-baby.png';
+import lima from '../assets/logos/lima.png';
+
+const { marca, alto } = Astro.props;
+const [img, nombre] = {
+  mindiltex: [mindiltex, 'Mindiltex'],
+  latini: [latini, 'Latini'],
+  'abu-baby': [abuBaby, 'Abú Baby'],
+  lima: [lima, 'Lima'],
+}[marca];
+---
+<span
+  class="logo"
+  role="img"
+  aria-label={nombre}
+  style={`height:${alto}px;aspect-ratio:${img.width}/${img.height};-webkit-mask-image:url(${img.src});mask-image:url(${img.src})`}
+></span>
+
+<style>
+  .logo {
+    display: block;
+    max-width: 100%;
+    background: currentColor;
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+  }
+</style>

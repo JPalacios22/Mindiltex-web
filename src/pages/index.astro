@@ -1,0 +1,251 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Cajas from '../components/Cajas.astro';
+import Catalogos from '../components/Catalogos.astro';
+import Flecha from '../components/Flecha.astro';
+import Logo from '../components/Logo.astro';
+import fotoAbu from '../assets/abu-baby-foto.webp';
+import { MARCAS, PRODUCTOS, dinero, desde } from '../data/productos.js';
+import { DOCENAS, LINEAS, cotizar } from '../data/pacas.js';
+import { fotoProducto, recorte } from '../data/fotos.js';
+
+const de = (slug) => PRODUCTOS.find((p) => p.slug === slug);
+const fila = ['kailani', 'eduardo', 'larisa', 'nora', 'nicolai'].map(de);
+const temporada = ['ruby', 'connor', 'aldair', 'selene', 'giulia', 'emerson', 'felipe', 'malia', 'leilani', 'jimmie'].map(de);
+const emprendedor = cotizar(LINEAS[0], 5);
+---
+<Base titulo="Mindiltex, ropa al por mayor en pacas">
+  <section class="hero sobre-azul">
+    <div class="ancho hero-texto">
+      <h1>Ropa al por mayor para toda la familia</h1>
+      <p>Latini, Abú Baby y Lima en pacas surtidas, listas para revender.</p>
+      <form action="/comprar-pacas/" class="elegir">
+        <fieldset>
+          <legend>¿Cuántas docenas necesitas?</legend>
+          {DOCENAS.map((d) => (
+            <label>
+              <input type="radio" name="docenas" value={d} checked={d === 5} />
+              <span><b>{d}</b> {d * 12} prendas</span>
+            </label>
+          ))}
+        </fieldset>
+        <button class="boton">Armar mi paca</button>
+      </form>
+    </div>
+    <ul class="fila">
+      {fila.map((p) => (
+        <li>
+          <a href={`/catalogo/${p.marca}/${p.slug}/`}>
+            <Image src={recorte(p.slug)} alt={`${p.tipo} ${p.nombre}, ${p.segmento.toLowerCase()}`} widths={[240, 480, 780]} sizes="(max-width: 900px) 30vw, 420px" loading="eager" />
+            <span class="etiqueta"><strong>{p.nombre}</strong> Desde {dinero(desde(p))}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="ancho marcas" aria-label="Marcas">
+    {Object.entries(MARCAS).map(([id, m]) => (
+      <a href={`/catalogo/${id}/`} class={id}>
+        <span class="logotipo"><Logo marca={id} alto={{ latini: 44, 'abu-baby': 84, lima: 84 }[id]} /></span>
+        <span>{m.resumen}</span>
+        <span class="enlace">{id === 'lima' ? 'Ver marca' : 'Ver productos'} <Flecha /></span>
+      </a>
+    ))}
+  </section>
+
+  <section class="paca">
+    <div class="ancho">
+      <div class="foto-caja"><Cajas n={1} /></div>
+      <div>
+        <h2>Paca Emprendedor: {emprendedor.prendas} prendas por {dinero(emprendedor.inversion)}</h2>
+        <p>Camisetas de algodón Latini para infantil y adulto, en tallas continuas de la 2 a la EG y colores surtidos.</p>
+        <table>
+          <tbody>
+            <tr><th scope="row">Valor de venta al público</th><td>{dinero(emprendedor.pvp)}</td></tr>
+            <tr><th scope="row">Tu inversión</th><td>{dinero(emprendedor.inversion)}</td></tr>
+            <tr class="total"><th scope="row">Ganancia estimada</th><td>{dinero(emprendedor.ganancia)}</td></tr>
+          </tbody>
+        </table>
+        <p class="envio">Envío gratis por temporada navideña.</p>
+        <a class="boton" href="/comprar-pacas/?docenas=5&linea=camisetas">Comprar esta paca</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="temporada sobre-tinta">
+    <div class="ancho">
+      <div class="lado">
+        <h2>Prendas de temporada</h2>
+        <p>Cada prenda muestra su tela, sus colores y el precio por talla.</p>
+        <a class="enlace" href="/catalogo/">Ver catálogo <Flecha /></a>
+        <div class="flechas">
+          <button type="button" data-mover="-1" aria-label="Prendas anteriores"><Flecha atras /></button>
+          <button type="button" data-mover="1" aria-label="Prendas siguientes"><Flecha /></button>
+        </div>
+      </div>
+      <ul class="carrusel" tabindex="0" aria-label="Prendas de temporada">
+        {temporada.map((p) => (
+          <li>
+            <a href={`/catalogo/${p.marca}/${p.slug}/`}>
+              <Image src={fotoProducto(p.slug)} alt={`${p.tipo} ${p.nombre}`} widths={[320, 640]} sizes="320px" />
+              <span><strong>{p.nombre}</strong> {MARCAS[p.marca].nombre}, desde {dinero(desde(p))}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="ancho pasos">
+    <h2>Cómo se compra una paca</h2>
+    <ol>
+      <li><h3>Eliges</h3><p>Marca, línea y tamaño: 5, 10 o 20 docenas.</p></li>
+      <li><h3>Vemos el stock</h3><p>El sitio lo comprueba antes de pedirte datos.</p></li>
+      <li><h3>Envías el pedido</h3><p>Puedes quitar un color del surtido y dejas tus datos de entrega.</p></li>
+      <li><h3>Un asesor confirma</h3><p>Te contacta para coordinar el pago y el envío.</p></li>
+    </ol>
+  </section>
+
+  <section class="ancho bebe">
+    <Image src={fotoAbu} alt="Niña y niño con conjuntos de Abú Baby" widths={[640, 1100, 1654]} sizes="(max-width: 900px) 92vw, 70vw" />
+    <div>
+      <h2>Abú Baby viste de 12 a 36 meses</h2>
+      <p>Conjuntos y chompas con precio por talla.</p>
+      <a class="enlace" href="/catalogo/abu-baby/">Ver Abú Baby <Flecha /></a>
+    </div>
+  </section>
+
+  <Catalogos />
+</Base>
+
+<script>
+  const lista = document.querySelector('.carrusel');
+  const botones = document.querySelectorAll('[data-mover]');
+  const revisar = () => {
+    botones[0].disabled = lista.scrollLeft < 8;
+    botones[1].disabled = lista.scrollLeft + lista.clientWidth > lista.scrollWidth - 8;
+  };
+  botones.forEach((b) => b.addEventListener('click', () => {
+    lista.scrollBy({ left: b.dataset.mover * lista.clientWidth * 0.8, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }));
+  lista.addEventListener('scroll', revisar, { passive: true });
+  addEventListener('resize', revisar);
+  revisar();
+</script>
+
+<style>
+  .hero { --alto: clamp(580px, 100svh - var(--cabecera), 800px); position: relative; min-height: var(--alto); overflow: hidden; }
+  .hero-texto { position: relative; z-index: 2; padding-top: clamp(32px, 5.4vh, 60px); pointer-events: none; }
+  .hero-texto > * { pointer-events: auto; }
+  .hero h1 { max-width: 13em; font-size: clamp(2.25rem, 4.3vw, 3.75rem); }
+  .hero-texto > p { max-width: 34ch; margin-top: 16px; font-size: 1.1875rem; line-height: 1.5; }
+  .elegir { display: grid; gap: 14px; width: min(100%, 400px); margin-top: 26px; }
+  fieldset { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; border: 0; padding: 0; min-width: 0; }
+  legend { font-weight: 600; margin-bottom: 10px; padding: 0; }
+  .elegir label { position: relative; cursor: pointer; }
+  .elegir input { position: absolute; opacity: 0; inset: 0; }
+  .elegir label span { display: grid; padding: 10px 14px 11px; border: 2px solid #ffffff8c; border-radius: 4px; font-size: .875rem; line-height: 1.35; transition: background .2s, color .2s; }
+  .elegir b { font-size: 1.5rem; line-height: 1.1; }
+  .elegir label:hover span { border-color: #fff; }
+  .elegir input:checked + span { background: #fff; border-color: #fff; color: var(--azul); }
+  .elegir input:focus-visible + span { outline: 3px solid #fff; outline-offset: 3px; }
+  .elegir .boton { background: var(--tinta); }
+  .elegir .boton:hover { background: #000; }
+
+  .fila { position: absolute; right: 0; bottom: 0; display: flex; align-items: flex-end; justify-content: flex-end; width: min(100%, var(--alto) * 1.74); }
+  .fila li { position: relative; flex: none; margin-left: -2.2%; }
+  .fila li:nth-child(1) { width: 14.6%; z-index: 5; }
+  .fila li:nth-child(2) { width: 17.4%; z-index: 4; }
+  .fila li:nth-child(3) { width: 20.6%; z-index: 3; }
+  .fila li:nth-child(4) { width: 24.6%; z-index: 2; }
+  .fila li:nth-child(5) { width: 30%; z-index: 1; }
+  .fila a { display: block; color: var(--tinta); text-decoration: none; }
+  .fila :global(img) { width: 100%; height: auto; transform-origin: 50% 100%; transition: transform .5s cubic-bezier(.16, 1, .3, 1); }
+  .fila a:hover :global(img) { transform: scale(1.03); }
+  .etiqueta { position: absolute; left: 50%; bottom: 22px; translate: -50% 0; padding: 7px 12px 8px; background: #fff; border-radius: 3px; font-size: .8125rem; line-height: 1.35; white-space: nowrap; }
+  .etiqueta strong { display: block; font-size: .9375rem; }
+  .fila a:hover strong { text-decoration: underline 2px var(--azul); text-underline-offset: 4px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .fila li { animation: entrar 1s cubic-bezier(.16, 1, .3, 1) backwards; }
+    .fila li:nth-child(2) { animation-delay: .1s; }
+    .fila li:nth-child(3) { animation-delay: .2s; }
+    .fila li:nth-child(4) { animation-delay: .3s; }
+    .fila li:nth-child(5) { animation-delay: .4s; }
+    @keyframes entrar { from { transform: translateY(100%); } }
+  }
+
+  .marcas { display: grid; grid-template-columns: repeat(3, 1fr); padding-block: clamp(48px, 6vw, 80px); }
+  .marcas > a { display: grid; justify-items: center; align-content: end; gap: 14px; padding-inline: 24px; color: var(--texto); text-align: center; text-decoration: none; }
+  .marcas > a + a { border-left: 1px solid var(--linea); }
+  .logotipo { display: grid; place-items: center; height: 92px; color: var(--tinta); transition: color .2s; }
+  .marcas .abu-baby .logotipo { color: var(--abu); }
+  .marcas .latini .logotipo { color: var(--azul); }
+
+  .paca { background: var(--carton); color: var(--carton-tinta); }
+  .paca .ancho { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(32px, 6vw, 96px); align-items: center; padding-block: clamp(56px, 7vw, 96px); }
+  .paca p { margin-top: 18px; max-width: 52ch; }
+  .foto-caja { filter: drop-shadow(0 34px 26px #3321224d); }
+  .paca table { margin-top: 26px; font-size: 1.0625rem; }
+  .paca th { text-align: left; font-weight: 500; }
+  .paca td { text-align: right; font-weight: 700; }
+  .paca :is(th, td) { padding-block: 12px; border-bottom: 1px solid #33210e59; }
+  .paca .total :is(th, td) { border-bottom: 0; font-size: 1.5rem; font-weight: 800; color: var(--tinta); }
+  .paca .envio { margin: 4px 0 24px; }
+
+  .temporada { padding-block: clamp(56px, 7vw, 96px); overflow: hidden; }
+  .temporada .ancho { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); }
+  .lado { display: flex; flex-direction: column; align-items: flex-start; }
+  .lado p { margin: 18px 0 22px; }
+  .flechas { display: flex; gap: 10px; margin-top: auto; padding-top: 32px; }
+  .flechas button { display: grid; place-items: center; width: 52px; height: 52px; border: 2px solid #ffffff80; border-radius: 4px; background: none; color: #fff; cursor: pointer; transition: background .2s, color .2s; }
+  .flechas button:hover:not(:disabled) { background: #fff; color: var(--tinta); }
+  .flechas button:disabled { opacity: .35; cursor: default; }
+  .carrusel { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; margin-right: calc(50% - 50vw); padding-right: clamp(20px, 4.5vw, 64px); scrollbar-width: none; }
+  .carrusel li { flex: 0 0 clamp(230px, 23vw, 310px); scroll-snap-align: start; }
+  .carrusel a { position: relative; display: block; color: #fff; text-decoration: none; }
+  .carrusel :global(img) { width: 100%; height: auto; border-radius: 4px; }
+  .carrusel span { display: block; padding-top: 14px; font-size: .9375rem; }
+  .carrusel strong { display: block; font-size: 1.1875rem; text-decoration: underline 2px #ffffff66; text-underline-offset: 6px; margin-bottom: 4px; }
+  .carrusel a:hover strong { text-decoration-color: #fff; }
+
+  .pasos { padding-block: var(--aire); }
+  .pasos ol { counter-reset: paso; display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 44px; border-top: 2px solid var(--tinta); }
+  .pasos li { counter-increment: paso; padding: 22px 28px 0 0; }
+  .pasos h3::before { content: counter(paso) '. '; color: var(--azul); }
+  .pasos li p { margin-top: 8px; font-size: 1rem; }
+
+  .bebe { display: grid; grid-template-columns: repeat(12, 1fr); align-items: end; padding-bottom: var(--aire); }
+  .bebe :global(img) { grid-area: 1 / 1 / 2 / 10; width: 100%; height: auto; border-radius: 4px; }
+  .bebe div { grid-area: 1 / 8 / 2 / 13; z-index: 1; margin-bottom: 40px; padding: clamp(28px, 3.6vw, 52px); background: var(--abu); color: #fff; border-radius: 4px; }
+  .bebe :is(h2, .enlace) { color: #fff; }
+  .bebe p { margin: 14px 0 22px; }
+
+  @media (max-width: 999px) {
+    .hero { min-height: 0; }
+    .fila { position: static; width: 100%; margin-top: 36px; }
+    .elegir { width: min(100%, 460px); }
+    .temporada .ancho { grid-template-columns: minmax(0, 1fr); }
+    .flechas { padding-top: 24px; }
+    .pasos ol { grid-template-columns: 1fr 1fr; row-gap: 16px; }
+  }
+  @media (max-width: 720px) {
+    .etiqueta { display: none; }
+    .fila li { margin-left: -5%; }
+    .fila li:nth-child(1) { width: 19%; }
+    .fila li:nth-child(2) { width: 23%; }
+    .fila li:nth-child(3) { width: 24%; }
+    .fila li:nth-child(4) { width: 27%; }
+    .fila li:nth-child(5) { width: 31%; }
+    .marcas { grid-template-columns: 1fr; padding-block: 12px; }
+    .marcas > a { padding-block: 32px; }
+    .marcas > a + a { border-left: 0; border-top: 1px solid var(--linea); }
+    .logotipo { height: auto; }
+    .paca .ancho { grid-template-columns: 1fr; }
+    .foto-caja { max-width: 320px; }
+    .pasos ol { grid-template-columns: 1fr; }
+    .bebe { display: block; }
+    .bebe div { margin: -24px 0 0 20px; position: relative; }
+  }
+</style>

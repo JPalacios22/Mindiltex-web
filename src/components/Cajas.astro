@@ -1,0 +1,20 @@
+---
+import { Image } from 'astro:assets';
+import caja from '../assets/caja.webp';
+// Cada caja representa 5 docenas.
+const { n = 1 } = Astro.props;
+---
+<span class={`cajas n${n}`} aria-hidden="true">
+  {Array.from({ length: n }, () => <Image src={caja} alt="" widths={[240, 480]} sizes="280px" />)}
+</span>
+
+<style>
+  .cajas { display: grid; position: relative; width: 100%; aspect-ratio: 1.28; }
+  .cajas :global(img) { position: absolute; bottom: 0; left: 0; width: 100%; height: auto; }
+  .n2 :global(img), .n4 :global(img) { width: 58%; }
+  .n2 :global(img) { left: 21%; }
+  .n4 :global(img:nth-child(1)), .n4 :global(img:nth-child(3)) { left: 44%; bottom: 5%; }
+  .n4 :global(img:nth-child(2)), .n4 :global(img:nth-child(4)) { left: 0; }
+  .n2 :global(img:nth-child(2)), .n4 :global(img:nth-child(4)) { bottom: 41%; }
+  .n4 :global(img:nth-child(3)) { bottom: 46%; }
+</style>

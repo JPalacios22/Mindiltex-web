@@ -1,0 +1,87 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../../layouts/Base.astro';
+import Flecha from '../../../components/Flecha.astro';
+import Muestra from '../../../components/Muestra.astro';
+import Prenda from '../../../components/Prenda.astro';
+import { CATALOGOS, MARCAS, PRODUCTOS, dinero } from '../../../data/productos.js';
+import { LINEAS } from '../../../data/pacas.js';
+import { fotoProducto } from '../../../data/fotos.js';
+
+export const getStaticPaths = () => PRODUCTOS.map((p) => ({ params: { marca: p.marca, prenda: p.slug }, props: { p } }));
+
+const { p } = Astro.props;
+const marca = MARCAS[p.marca];
+const pdf = CATALOGOS.find((c) => c.id === p.catalogo);
+const linea = p.catalogo === 'latini-sporty-chic' ? 'sporty-chic' : LINEAS.find((l) => l.marca === p.marca).id;
+const talla = (t) => (p.marca === 'abu-baby' ? `${t.replace('-', ' y ')} meses` : t.replaceAll('-', ', '));
+const parecidas = PRODUCTOS.filter((x) => x !== p && x.marca === p.marca && x.segmento === p.segmento).slice(0, 4);
+const ficha = [['Tela', p.tela], ['Silueta', p.silueta], ['Código', p.codigo]].filter(([, v]) => v);
+---
+<Base titulo={`${p.tipo} ${p.nombre}, ${marca.nombre} | Mindiltex`} descripcion={`${p.tipo} ${p.nombre} de ${marca.nombre}. ${p.tela}. Precio por talla y colores.`}>
+  <div class="ancho">
+    <nav class="ruta" aria-label="Ruta">
+      <a href="/catalogo/">Catálogo</a> / <a href={`/catalogo/${p.marca}/`}>{marca.nombre}</a> / <span aria-current="page">{p.nombre}</span>
+    </nav>
+    <article>
+      <Image src={fotoProducto(p.slug)} alt={`${p.tipo} ${p.nombre}, ${p.segmento.toLowerCase()}`} widths={[480, 800]} sizes="(max-width: 800px) 92vw, 600px" loading="eager" />
+      <div>
+        <h1>{p.nombre}</h1>
+        <p class="tipo">{p.tipo} {marca.nombre}, {p.segmento.toLowerCase()}</p>
+
+        <h2>Precio por talla</h2>
+        <table>
+          <tbody>
+            {p.precios.map(([t, v]) => <tr><th scope="row">{p.marca === 'abu-baby' ? talla(t) : `Talla ${talla(t)}`}</th><td>{dinero(v)}</td></tr>)}
+          </tbody>
+        </table>
+
+        <h2>Colores</h2>
+        <ul class="colores">{p.colores.map((c) => <li><Muestra color={c} /> {c}</li>)}</ul>
+        <p class="nota">Se envían surtidos. En tu pedido puedes quitar un color.</p>
+
+        <dl>{ficha.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+
+        <a class="boton" href={`/comprar-pacas/?marca=${p.marca}&linea=${linea}`}>Comprar paca {marca.nombre} <Flecha /></a>
+        <p class="pdf">
+          <a class="enlace" href={`${pdf.archivo}#page=${p.pagina}`} target="_blank" rel="noopener">Ver en el PDF</a>
+          <a class="enlace" href={`${pdf.archivo}#page=${pdf.guia}`} target="_blank" rel="noopener">Guía de tallas</a>
+        </p>
+      </div>
+    </article>
+
+    <section class="parecidas">
+      <h2>Más de {marca.nombre} para {p.segmento.toLowerCase()}</h2>
+      <ul>{parecidas.map((x) => <li><Prenda p={x} /></li>)}</ul>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .ruta { padding-block: 24px; font-size: .9375rem; }
+  .ruta a { color: var(--texto); text-underline-offset: 4px; }
+  .ruta a:hover { color: var(--azul); }
+  .ruta span { color: var(--tinta); font-weight: 600; }
+  article { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 80px); align-items: start; }
+  article > :global(img) { width: 100%; height: auto; border-radius: 4px; position: sticky; top: calc(var(--cabecera) + 20px); }
+  .tipo { margin-top: 8px; font-size: 1.125rem; }
+  article h2 { margin: 34px 0 10px; font-size: 1.125rem; letter-spacing: 0; }
+  th { text-align: left; font-weight: 500; }
+  td { text-align: right; font-weight: 700; color: var(--tinta); }
+  :is(th, td) { padding-block: 10px; border-bottom: 1px solid var(--linea); }
+  .colores { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px 20px; }
+  .colores li { display: flex; align-items: center; gap: 12px; font-size: .9375rem; }
+  .nota { margin-top: 14px; font-size: .9375rem; }
+  dl { margin: 28px 0 32px; padding-top: 18px; border-top: 1px solid var(--linea); }
+  dl div { display: grid; grid-template-columns: 110px 1fr; padding-block: 4px; }
+  dt { font-weight: 600; color: var(--tinta); }
+  dd { margin: 0; }
+  .pdf { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 24px; }
+  .parecidas { padding-block: var(--aire); }
+  .parecidas ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; margin-top: 32px; }
+  @media (max-width: 800px) {
+    article { grid-template-columns: 1fr; }
+    article > :global(img) { position: static; }
+    .parecidas ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 14px; }
+  }
+</style>

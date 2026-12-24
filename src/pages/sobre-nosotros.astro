@@ -1,0 +1,87 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Flecha from '../components/Flecha.astro';
+import Logo from '../components/Logo.astro';
+import familia from '../assets/familia.webp';
+import { MARCAS } from '../data/productos.js';
+
+const pendientes = ['Historia de la empresa', 'Dirección y ciudad', 'WhatsApp y teléfono', 'Correo de ventas', 'Horario de atención'];
+---
+<Base titulo="Sobre nosotros | Mindiltex" descripcion="Mindiltex es una industria textil con tres marcas propias que vende al por mayor en pacas surtidas.">
+  <section class="apertura">
+    <Image src={familia} alt="Familia con prendas Latini de la campaña Navidad 2026" widths={[640, 1096]} sizes="(max-width: 800px) 100vw, 56vw" loading="eager" />
+    <div class="sobre-azul">
+      <h1>Una industria textil, tres marcas</h1>
+      <p>Mindiltex diseña y vende ropa al por mayor. Quien tiene un negocio compra la paca completa y la revende por prenda.</p>
+      <a class="enlace" href="/comprar-pacas/">Ver pacas <Flecha /></a>
+    </div>
+  </section>
+
+  <section class="ancho marcas">
+    <h2>Nuestras marcas</h2>
+    <ul>
+      {Object.entries(MARCAS).map(([id, m]) => (
+        <li>
+          <span class={id}><Logo marca={id} alto={{ latini: 40, 'abu-baby': 72, lima: 72 }[id]} /></span>
+          <p>{m.texto}</p>
+          <a class="enlace" href={`/catalogo/${id}/`}>Ver {m.nombre} <Flecha /></a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="reglas">
+    <div class="ancho">
+      <h2>Cómo vendemos</h2>
+      <dl>
+        <div><dt>Por pacas</dt><dd>De 5, 10 y 20 docenas: 60, 120 y 240&nbsp;prendas.</dd></div>
+        <div><dt>Colores surtidos</dt><dd>Por política de venta al por mayor, los colores se envían surtidos. Puedes quitar uno que no sea de tu agrado.</dd></div>
+        <div><dt>Precio por talla</dt><dd>Cada prenda del catálogo tiene su precio según la talla.</dd></div>
+        <div><dt>Stock de campaña</dt><dd>Los pedidos de los 10 primeros días de cada campaña tienen el stock asegurado. Después puede variar en modelos, tallas y colores.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="ancho contacto">
+    <h2>Contacto</h2>
+    <p>Estos datos todavía no están confirmados. Se publicarán aquí.</p>
+    <ul>{pendientes.map((x) => <li>{x}<span>Por completar</span></li>)}</ul>
+  </section>
+</Base>
+
+<style>
+  .apertura { display: grid; grid-template-columns: 1.25fr 1fr; }
+  .apertura > :global(img) { width: 100%; height: 100%; max-height: 720px; object-fit: cover; object-position: 50% 12%; }
+  .apertura > div { display: grid; align-content: center; justify-items: start; gap: 22px; padding: clamp(32px, 6vw, 96px); }
+  .apertura h1 { font-size: clamp(2.25rem, 4vw, 3.5rem); }
+  .apertura p { max-width: 42ch; font-size: 1.125rem; }
+
+  .marcas { padding-block: var(--aire); }
+  .marcas ul { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 44px; }
+  .marcas li { display: grid; grid-template-rows: 84px 1fr auto; gap: 20px; justify-items: start; padding-inline: clamp(18px, 2.6vw, 40px); }
+  .marcas li:first-child { padding-left: 0; }
+  .marcas li + li { border-left: 1px solid var(--linea); }
+  .marcas li > span { align-self: end; color: var(--tinta); }
+  .marcas li > .latini { color: var(--azul); }
+  .marcas li > .abu-baby { color: var(--abu); }
+
+  .reglas { background: var(--carton); color: var(--carton-tinta); padding-block: var(--aire); }
+  .reglas dl { margin-top: 36px; }
+  .reglas dl div { display: grid; grid-template-columns: minmax(180px, 1fr) 2.4fr; gap: 8px 32px; padding-block: 20px; border-top: 1px solid #33210e59; }
+  dt { font-weight: 800; font-size: 1.25rem; line-height: 1.3; color: var(--tinta); }
+  dd { margin: 0; max-width: 62ch; }
+
+  .contacto { padding-block: var(--aire); }
+  .contacto p { margin: 14px 0 28px; }
+  .contacto li { display: flex; justify-content: space-between; gap: 20px; padding-block: 14px; border-top: 1px dashed #9aa5c4; color: var(--tinta); font-weight: 600; }
+  .contacto li span { color: var(--texto); font-weight: 400; }
+
+  @media (max-width: 800px) {
+    .apertura { grid-template-columns: 1fr; }
+    .marcas ul { grid-template-columns: 1fr; margin-top: 12px; }
+    .marcas li { grid-template-rows: auto; padding: 32px 0; }
+    .marcas li + li { border-left: 0; border-top: 1px solid var(--linea); }
+    .reglas dl div { grid-template-columns: 1fr; }
+  }
+</style>

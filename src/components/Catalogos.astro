@@ -1,0 +1,37 @@
+---
+import { Image } from 'astro:assets';
+import { CATALOGOS } from '../data/productos.js';
+import { portada } from '../data/fotos.js';
+---
+<section class="pdfs">
+  <div class="ancho">
+    <h2>También en PDF</h2>
+    <p class="intro">Son los catálogos completos, con las guías de tallas. Sirven para revisar sin conexión o para reenviar a un cliente.</p>
+    <ul>
+      {CATALOGOS.map((c) => (
+        <li>
+          <Image src={portada(c.id)} alt={`Portada del catálogo ${c.nombre}`} widths={[300, 600]} sizes="(max-width: 700px) 40vw, 260px" />
+          <div>
+            <h3>{c.nombre}</h3>
+            <p>{c.paginas} páginas, {c.peso}</p>
+            <a class="enlace" href={c.archivo} target="_blank" rel="noopener">Ver PDF</a>
+            <a class="enlace" href={c.archivo} download>Descargar</a>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .pdfs { background: var(--niebla); padding-block: var(--aire); }
+  .intro { max-width: 58ch; margin: 14px 0 44px; }
+  ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 3.5vw, 52px); }
+  li { display: grid; grid-template-columns: minmax(0, 1.1fr) 1fr; gap: 20px; align-items: end; }
+  li :global(img) { width: 100%; height: auto; box-shadow: 0 14px 28px -12px #0b102666; }
+  h3 { font-size: 1.125rem; line-height: 1.25; }
+  p { font-size: .9375rem; }
+  li p { margin: 6px 0 14px; }
+  .enlace { display: table; margin-top: 8px; }
+  @media (max-width: 1100px) { ul { grid-template-columns: 1fr; } li { grid-template-columns: 160px 1fr; } }
+</style>

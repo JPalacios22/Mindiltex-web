@@ -1,0 +1,17 @@
+---
+import { TONOS } from '../data/productos.js';
+const { color } = Astro.props;
+const [a, b = a] = color.split(' + ').map((c) => TONOS[c]);
+---
+<span class="muestra" style={`background:linear-gradient(135deg,${a} 50%,${b} 50%)`} aria-hidden="true"></span>
+
+<style>
+  .muestra {
+    display: inline-block;
+    flex: none;
+    width: 28px;
+    height: 28px;
+    border: 1px solid #0b102640;
+    border-radius: 3px;
+  }
+</style>
