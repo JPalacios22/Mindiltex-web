@@ -39,7 +39,7 @@ const modelos = { latini: ['larisa', 'selene', 'nicolai'], 'abu-baby': ['kailani
   .intro { margin: 14px 0 36px; font-size: 1.125rem; }
   .marcas { display: grid; grid-template-columns: 1.55fr 1fr; grid-template-rows: 1fr 1fr; gap: 18px; min-height: 620px; margin-bottom: var(--aire); }
   .marcas > a { position: relative; display: flex; overflow: hidden; border-radius: 4px; padding: clamp(24px, 3vw, 44px); text-decoration: none; }
-  .texto { position: relative; z-index: 1; display: grid; gap: 14px; justify-items: start; align-content: start; }
+  .texto { position: relative; z-index: 1; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; justify-items: start; align-content: start; }
   .latini { grid-row: 1 / 3; background: var(--azul); color: #fff; }
   .abu-baby { background: #c9e9f5; color: #0b3c50; }
   .latini-sporty { background: var(--niebla); color: var(--sporty); }
