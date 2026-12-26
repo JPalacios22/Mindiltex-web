@@ -4,7 +4,7 @@ import '../styles/global.css';
 import Logo from '../components/Logo.astro';
 import { MARCAS } from '../data/productos.js';
 
-const { titulo, descripcion = 'Ropa al por mayor en pacas de 5, 10 y 20 docenas. Marcas Latini, Abú Baby y Latini Sporty.' } = Astro.props;
+const { titulo, descripcion = 'Ropa al por mayor para tiendas, en pacas de 5, 10 y 20 docenas. Marcas Latini, Abú Baby y Latini Sporty.' } = Astro.props;
 const enlaces = [
   ['/', 'Inicio'],
   ['/catalogo/', 'Catálogo'],
@@ -39,7 +39,7 @@ const activo = (href) => (href === '/' ? ruta === '/' : ruta.startsWith(href.sli
       <div class="ancho">
         <div>
           <Logo marca="mindiltex" alto={24} />
-          <p>Ropa al por mayor en pacas de 5, 10 y 20 docenas.</p>
+          <p>Ropa al por mayor para tiendas, en pacas de 5, 10 y 20 docenas.</p>
         </div>
         <nav aria-label="Marcas">
           <h2>Marcas</h2>

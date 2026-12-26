@@ -4,17 +4,17 @@ export const MARCAS = {
   latini: {
     nombre: 'Latini',
     resumen: 'Niña, niño, junior, dama y caballero',
-    texto: 'Camisetas, busos y polos para toda la familia, de la talla 2 a la EEG.',
+    texto: 'Cubre varias secciones de tu tienda: camisetas, busos y polos para toda la familia, de la talla 2 a la EEG.',
   },
   'abu-baby': {
     nombre: 'Abú Baby',
     resumen: 'De 12 a 36 meses',
-    texto: 'Conjuntos y chompas para bebés y niños pequeños, de 12 a 36 meses.',
+    texto: 'Para tu sección de bebés: conjuntos y chompas de 12 a 36 meses.',
   },
   'latini-sporty': {
     nombre: 'Latini Sporty',
     resumen: 'Niña y niño, tallas de la 4 a la 12',
-    texto: 'Conjuntos coordinados para niña y niño, de la talla 4 a la 12.',
+    texto: 'Para tu sección infantil: conjuntos coordinados de niña y niño, de la talla 4 a la 12.',
   },
 };
 

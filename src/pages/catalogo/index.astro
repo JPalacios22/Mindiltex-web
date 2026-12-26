@@ -9,10 +9,10 @@ import { recorte } from '../../data/fotos.js';
 
 const modelos = { latini: ['larisa', 'selene', 'nicolai'], 'abu-baby': ['kailani', 'dylan'], 'latini-sporty': ['damaris', 'fabio'] };
 ---
-<Base titulo="Catálogo | Mindiltex" descripcion="Productos de Latini, Abú Baby y Latini Sporty con precio por talla.">
+<Base titulo="Catálogo | Mindiltex" descripcion="Ropa al por mayor de Latini, Abú Baby y Latini Sporty para tu tienda, con precio por talla.">
   <div class="ancho">
     <h1>Catálogo</h1>
-    <p class="intro">Elige una marca para ver sus prendas con tela, colores y precio por talla.</p>
+    <p class="intro">Elige una marca y revisa tela, colores y precio por talla antes de comprar para tu tienda.</p>
     <div class="marcas">
       {Object.entries(MARCAS).map(([id, m]) => {
         const total = PRODUCTOS.filter((p) => p.marca === id).length;

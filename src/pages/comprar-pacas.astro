@@ -8,15 +8,15 @@ import { DOCENAS, LINEAS } from '../data/pacas.js';
 
 const campos = [
   { id: 'nombre', texto: 'Nombre y apellido', auto: 'name', falta: 'Escribe tu nombre y apellido.' },
-  { id: 'negocio', texto: 'Nombre del negocio (opcional)', auto: 'organization', opcional: true },
+  { id: 'negocio', texto: 'Nombre de la tienda (opcional)', auto: 'organization', opcional: true },
   { id: 'telefono', texto: 'WhatsApp', auto: 'tel', tipo: 'tel', patron: '[+]?[0-9 ]{9,16}', falta: 'Escribe un número de 9 dígitos o más, por ejemplo 099 123 4567.' },
   { id: 'ciudad', texto: 'Ciudad', auto: 'address-level2', falta: 'Escribe la ciudad de entrega.' },
   { id: 'direccion', texto: 'Dirección de entrega', auto: 'street-address', falta: 'Escribe la dirección de entrega.', ancho: true },
 ];
 ---
-<Base titulo="Comprar pacas | Mindiltex" descripcion="Arma tu paca de 5, 10 o 20 docenas, revisa el stock y envía tu pedido.">
+<Base titulo="Comprar pacas | Mindiltex" descripcion="Arma la paca de tu tienda con 5, 10 o 20 docenas, revisa el stock y envía tu pedido.">
   <div class="ancho">
-    <h1>Arma tu paca</h1>
+    <h1>Arma la paca de tu tienda</h1>
     <p class="intro">Elige marca, línea y tamaño. El stock se comprueba al momento.</p>
 
     <form class="pedido" novalidate>
@@ -54,7 +54,7 @@ const campos = [
 
         <fieldset class="quitar">
           <legend>4. Quitar un color (opcional)</legend>
-          <p>Los colores van surtidos. Por política de venta al por mayor solo se puede quitar uno.</p>
+          <p>Los colores van surtidos. Por política de venta al por mayor, tu tienda solo puede quitar uno.</p>
           {LINEAS.map((l) => (
             <div data-colores={l.id} hidden>
               <label><input type="radio" name="quitar" value="" /><span>Ninguno</span></label>
@@ -69,7 +69,7 @@ const campos = [
         <dl>
           <div><dt>Contenido</dt><dd data-r="prendas"></dd></div>
           <div><dt>Colores</dt><dd data-r="colores"></dd></div>
-          <div><dt>Inversión</dt><dd data-r="inversion"></dd></div>
+          <div><dt>Tu inversión</dt><dd data-r="inversion"></dd></div>
           <div data-si-precio><dt>Venta al público</dt><dd data-r="pvp"></dd></div>
           <div data-si-precio class="ganancia"><dt>Ganancia estimada</dt><dd data-r="ganancia"></dd></div>
         </dl>
@@ -78,7 +78,7 @@ const campos = [
       </aside>
 
       <section class="datos" hidden>
-        <h2 tabindex="-1">Datos de entrega</h2>
+        <h2 tabindex="-1">Datos de tu tienda</h2>
         <p>Un asesor te escribe para confirmar el pago y el envío. Aquí no se cobra nada.</p>
         <div class="campos">
           {campos.map((c) => (

@@ -38,7 +38,7 @@ const ficha = [['Tela', p.tela], ['Silueta', p.silueta], ['Código', p.codigo]].
 
         <h2>Colores</h2>
         <ul class="colores">{p.colores.map((c) => <li><Muestra color={c} /> {c}</li>)}</ul>
-        <p class="nota">Se envían surtidos. En tu pedido puedes quitar un color.</p>
+        <p class="nota">Van surtidos en la paca de tu tienda. En el pedido puedes quitar un color.</p>
 
         <dl>{ficha.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
 

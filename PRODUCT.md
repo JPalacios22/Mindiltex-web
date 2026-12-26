@@ -12,13 +12,13 @@ Astro (pedido por el usuario). Sitio estático, sin backend todavía.
 
 ## Users
 
-Comerciantes que compran ropa por docenas para revender en su negocio. Llegan para ver qué hay en cada marca, saber cuánto invierten y pedir una paca.
+Tiendas que compran ropa al por mayor para venderla por prenda (enfoque pedido por el usuario el 2026-12-26). Llegan para ver qué hay en cada marca, saber cuánto invierten y pedir una paca. Los textos le hablan de tú a quien compra para la tienda: su inversión, su ganancia, sus secciones.
 
 Secundario (supuesto): el equipo de Mindiltex, que actualiza productos, stock y catálogos PDF.
 
 ## Product Purpose
 
-Vender al por mayor las marcas de Mindiltex en pacas de 5, 10 y 20 docenas (60, 120 y 240 prendas). Funciona si un comerciante encuentra una marca, entiende la paca y envía un pedido sin ayuda.
+Vender al por mayor las marcas de Mindiltex en pacas de 5, 10 y 20 docenas (60, 120 y 240 prendas). Funciona si una tienda encuentra una marca, entiende la paca y envía un pedido sin ayuda.
 
 ## Positioning
 
@@ -38,7 +38,7 @@ Una sola industria textil con tres marcas propias, que se compra por paca surtid
 - Los colores se envían surtidos; el cliente solo puede quitar uno.
 - El precio por prenda cambia según la talla.
 - El stock está asegurado para pedidos de los 10 primeros días de campaña.
-- Sin decidir: precio de las pacas de 10 y 20 docenas, precio de 5 docenas en otras líneas, pago en línea, duración de la reserva de stock, datos de contacto.
+- Sin decidir: precio de las pacas de 10 y 20 docenas, precio de 5 docenas en otras líneas, si el precio por talla de los catálogos es para la tienda o para el público (los PDF solo dicen "Precios"), pago en línea, duración de la reserva de stock, datos de contacto.
 
 ## Brand Commitments
 

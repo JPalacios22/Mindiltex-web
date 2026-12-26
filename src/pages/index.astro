@@ -15,14 +15,14 @@ const fila = ['kailani', 'eduardo', 'larisa', 'nora', 'nicolai'].map(de);
 const temporada = ['ruby', 'connor', 'aldair', 'selene', 'giulia', 'emerson', 'felipe', 'malia', 'leilani', 'jimmie'].map(de);
 const emprendedor = cotizar(LINEAS[0], 5);
 ---
-<Base titulo="Mindiltex, ropa al por mayor en pacas">
+<Base titulo="Mindiltex, ropa al por mayor para tiendas">
   <section class="hero sobre-amarillo">
     <div class="ancho hero-texto">
-      <h1>Ropa al por mayor para toda la familia</h1>
-      <p>Latini, Abú Baby y Latini Sporty en pacas surtidas, listas para revender.</p>
+      <h1>Ropa al por mayor para tu tienda</h1>
+      <p>Compra Latini, Abú Baby y Latini Sporty por paca surtida y véndelas por prenda.</p>
       <form action="/comprar-pacas/" class="elegir">
         <fieldset>
-          <legend>¿Cuántas docenas necesitas?</legend>
+          <legend>¿Cuántas docenas necesita tu tienda?</legend>
           {DOCENAS.map((d) => (
             <label>
               <input type="radio" name="docenas" value={d} checked={d === 5} />
@@ -60,12 +60,12 @@ const emprendedor = cotizar(LINEAS[0], 5);
       <div class="foto-caja"><Cajas n={1} /></div>
       <div>
         <h2>Paca Emprendedor: {emprendedor.prendas} prendas por {dinero(emprendedor.inversion)}</h2>
-        <p>Camisetas de algodón Latini para infantil y adulto, en tallas continuas de la 2 a la EG y colores surtidos.</p>
+        <p>Camisetas de algodón Latini para infantil y adulto, en tallas continuas de la 2 a la EG y colores surtidos. Sirve para abrir tu tienda o reponer percha.</p>
         <table>
           <tbody>
-            <tr><th scope="row">Valor de venta al público</th><td>{dinero(emprendedor.pvp)}</td></tr>
+            <tr><th scope="row">Venta al público en tu tienda</th><td>{dinero(emprendedor.pvp)}</td></tr>
             <tr><th scope="row">Tu inversión</th><td>{dinero(emprendedor.inversion)}</td></tr>
-            <tr class="total"><th scope="row">Ganancia estimada</th><td>{dinero(emprendedor.ganancia)}</td></tr>
+            <tr class="total"><th scope="row">Ganancia estimada para tu tienda</th><td>{dinero(emprendedor.ganancia)}</td></tr>
           </tbody>
         </table>
         <p class="envio">Envío gratis por temporada navideña.</p>
@@ -77,8 +77,8 @@ const emprendedor = cotizar(LINEAS[0], 5);
   <section class="temporada sobre-tinta">
     <div class="ancho">
       <div class="lado">
-        <h2>Prendas de temporada</h2>
-        <p>Cada prenda muestra su tela, sus colores y el precio por talla.</p>
+        <h2>Surte tu tienda esta temporada</h2>
+        <p>Revisa la tela, los colores y el precio por talla antes de pedir tu paca.</p>
         <a class="enlace" href="/catalogo/">Ver catálogo <Flecha /></a>
         <div class="flechas">
           <button type="button" data-mover="-1" aria-label="Prendas anteriores"><Flecha atras /></button>
@@ -99,20 +99,20 @@ const emprendedor = cotizar(LINEAS[0], 5);
   </section>
 
   <section class="ancho pasos">
-    <h2>Cómo se compra una paca</h2>
+    <h2>Cómo compra tu tienda</h2>
     <ol>
-      <li><h3>Eliges</h3><p>Marca, línea y tamaño: 5, 10 o 20 docenas.</p></li>
+      <li><h3>Eliges</h3><p>Marca, línea y 5, 10 o 20 docenas, según lo que vende tu tienda.</p></li>
       <li><h3>Vemos el stock</h3><p>El sitio lo comprueba antes de pedirte datos.</p></li>
-      <li><h3>Envías el pedido</h3><p>Puedes quitar un color del surtido y dejas tus datos de entrega.</p></li>
-      <li><h3>Un asesor confirma</h3><p>Te contacta para coordinar el pago y el envío.</p></li>
+      <li><h3>Envías el pedido</h3><p>Puedes quitar un color del surtido y dejas los datos de tu tienda.</p></li>
+      <li><h3>Un asesor confirma</h3><p>Te contacta para coordinar el pago y el envío a tu tienda.</p></li>
     </ol>
   </section>
 
   <section class="ancho bebe">
     <Image src={fotoAbu} alt="Niña y niño con conjuntos de Abú Baby" widths={[640, 1100, 1654]} sizes="(max-width: 900px) 92vw, 70vw" />
     <div>
-      <h2>Abú Baby viste de 12 a 36 meses</h2>
-      <p>Conjuntos y chompas con precio por talla.</p>
+      <h2>Abú Baby para tu sección de bebés</h2>
+      <p>Conjuntos y chompas de 12 a 36 meses, con precio por talla.</p>
       <a class="enlace" href="/catalogo/abu-baby/">Ver Abú Baby <Flecha /></a>
     </div>
   </section>
