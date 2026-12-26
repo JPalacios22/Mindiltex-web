@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Cajas from '../components/Cajas.astro';
 import Logo from '../components/Logo.astro';
 import Muestra from '../components/Muestra.astro';
-import { MARCAS } from '../data/productos.js';
+import { CATALOGOS, MARCAS } from '../data/productos.js';
 import { DOCENAS, LINEAS } from '../data/pacas.js';
 
 const campos = [
@@ -24,10 +24,17 @@ const campos = [
         <fieldset class="tres">
           <legend>1. Marca</legend>
           {Object.entries(MARCAS).map(([id, m]) => (
-            <label class={`marca ${id}`}>
-              <input type="radio" name="marca" value={id} />
-              <span><span class="logos" aria-hidden="true"><Logo marca={id} alto={{ latini: 28, 'abu-baby': 54, 'latini-sporty': 40 }[id]} /></span><small>{m.nombre}</small></span>
-            </label>
+            <div class="con-catalogo">
+              <label class={`marca ${id}`}>
+                <input type="radio" name="marca" value={id} />
+                <span><span class="logos" aria-hidden="true"><Logo marca={id} alto={{ latini: 28, 'abu-baby': 54, 'latini-sporty': 40 }[id]} /></span><small>{m.nombre}</small></span>
+              </label>
+              {/* En otra pestaña, para no perder el pedido a medias. */}
+              <p>
+                <a class="enlace" href={`/catalogo/${id}/`} target="_blank" aria-label={`Ver catálogo de ${m.nombre}, en otra pestaña`}>Ver catálogo</a>
+                <a class="enlace" href={CATALOGOS.find((c) => c.marca === id).archivo} target="_blank" aria-label={`Ver PDF de ${m.nombre}, en otra pestaña`}>Ver PDF</a>
+              </p>
+            </div>
           ))}
         </fieldset>
 
@@ -209,7 +216,10 @@ const campos = [
   .marca.abu-baby > input:checked + span { color: var(--abu); }
   .marca.latini-sporty > input:checked + span { color: var(--sporty); }
   .logos { display: grid; place-items: center; height: 56px; max-width: 100%; }
-  .marca small { color: var(--texto); font-size: .875rem; }
+  .marca small { color: var(--texto); font-size: .875rem; text-align: center; }
+  .con-catalogo { grid-row: span 2; display: grid; grid-template: subgrid / minmax(0, 1fr); gap: 6px; }
+  .con-catalogo p { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 20px; }
+  .con-catalogo .enlace { min-height: 44px; font-size: .875rem; }
   .tamano { text-align: center; }
   .tamano :global(.cajas) { max-width: 150px; margin: 0 auto 14px; }
   .stock { grid-column: 1 / -1; padding: 13px 18px; border-radius: 4px; font-weight: 600; background: #dff3e4; color: #0d5426; }
@@ -251,7 +261,7 @@ const campos = [
     .lineas, .campos { grid-template-columns: 1fr; }
     fieldset .tamano { padding: 12px 6px; }
     fieldset .marca > span { padding: 10px 6px; min-height: 84px; }
-    .marca:not(.abu-baby) :global(.logo) { width: 92px; height: auto !important; }
-    .marca small { font-size: .8125rem; }
+    .marca:not(.abu-baby) :global(.logo) { width: min(92px, 22vw); height: auto !important; }
+    .marca small, .con-catalogo .enlace { font-size: .8125rem; }
   }
 </style>
